@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart';
+
+class SpacePortHome extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color(0xFF0A0E21), // Uzay derinliği teması
+      appBar: AppBar(
+        title: Text("Uzay Limanı Simülasyonu"),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeaderCard(),
+            SizedBox(height: 25),
+            Text("Veri Giriş Parametreleri", 
+              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+            SizedBox(height: 15),
+            _buildDataGrid(), // Coğrafi, Meteorolojik, Lojistik kartları
+            SizedBox(height: 30),
+            _buildLaunchButton(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Üst Kısım: Özet Bilgi Kartı
+  Widget _buildHeaderCard() {
+    return Container(
+      padding: EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [Colors.blue.shade900, Colors.purple.shade900]),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [BoxShadow(color: Colors.blue.withOpacity(0.3), blurRadius: 10)],
+      ),
+      child: Column(
+        children: [
+          Icon(Icons.rocket_launch, size: 50, color: Colors.white),
+          SizedBox(height: 10),
+          Text(
+            "En Uygun Fırlatma Koşulları Analizi",
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Veri Kategorileri
+  Widget _buildDataGrid() {
+    return GridView.count(
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      crossAxisCount: 2,
+      crossAxisSpacing: 15,
+      mainAxisSpacing: 15,
+      children: [
+        _buildStatCard("Coğrafi", Icons.map, Colors.green),
+        _buildStatCard("Meteorolojik", Icons.cloud, Colors.blue),
+        _buildStatCard("Lojistik", Icons.local_shipping, Colors.orange),
+        _buildStatCard("Çevresel Etki", Icons.eco, Colors.teal),
+      ],
+    );
+  }
+
+  Widget _buildStatCard(String title, IconData icon, Color color) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xFF1D1E33),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: color.withOpacity(0.5)),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: color, size: 40),
+          SizedBox(height: 10),
+          Text(title, style: TextStyle(color: Colors.white70, fontSize: 16)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLaunchButton() {
+    return SizedBox(
+      width: double.infinity,
+      height: 60,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.cyanAccent.shade700,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        ),
+        onPressed: () {
+          // Simülasyonu başlatma fonksiyonu
+        },
+        child: Text("SİMÜLASYONU BAŞLAT", 
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+      ),
+    );
+  }
+}
